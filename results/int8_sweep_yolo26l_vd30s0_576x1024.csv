@@ -1,0 +1,39 @@
+split,variant,fp16_part,map50_95,map50,ap_small,recovered,recovered_aps,int8_share
+testdev_sel548,fp16,everything (no Q/DQ),27.036,45.2846,15.6864,1.0,1.0,0.0
+testdev_sel548,int8,nothing (all Q/DQ kept),21.2468,35.1277,13.2294,0.0,0.0,0.8627
+testdev_sel548,trt-implicit,TensorRT's own calibration (no Q/DQ),23.3703,39.0791,13.8176,0.3668,0.2394,0.8303
+testdev_sel548,qdq-s8,as built (yolo26l_vd30s0_576x1024_qdq-s8.onnx),25.6302,43.5439,15.4543,0.7572,0.9055,0.7987
+testdev_sel548,qdq-cls,as built (yolo26l_vd30s0_576x1024_qdq-cls.onnx),25.7087,43.7462,15.4105,0.7707,0.8877,0.7259
+testdev_sel548,qdq-cs8,as built (yolo26l_vd30s0_576x1024_qdq-cs8.onnx),25.7743,43.7282,15.4657,0.782,0.9101,0.7165
+testdev_sel548,qdq-head,as built (yolo26l_vd30s0_576x1024_qdq-head.onnx),25.7672,43.7283,15.466,0.7808,0.9103,0.6925
+testdev_sel548,fp-backbone,modules 0-10,21.4524,35.5097,13.4245,0.0355,0.0794,0.3707
+testdev_sel548,fp-neck,modules 11-22,22.2262,36.2541,13.2977,0.1692,0.0278,0.4984
+testdev_sel548,fp-box,nodes ~ /model\.23/one2one_cv2\.,21.2412,35.0776,13.182,-0.001,-0.0193,0.7888
+testdev_sel548,fp-cls,nodes ~ /model\.23/one2one_cv3\.,25.7369,43.8129,15.4108,0.7756,0.8878,0.7214
+testdev_sel548,fp-last,nodes ~ one2one_cv[23]\.\d\.2/,21.2733,35.1053,13.2986,0.0046,0.0282,0.8357
+testdev_sel548,fp-lastcls,nodes ~ one2one_cv3\.\d\.2/,21.1741,35.0625,13.1587,-0.0126,-0.0288,0.8345
+testdev_sel548,fp-lastbox,nodes ~ one2one_cv2\.\d\.2/,21.2387,35.081,13.193,-0.0014,-0.0148,0.8316
+testdev_sel548,fp-m00,module 0,21.0982,34.9442,13.1294,-0.0257,-0.0407,0.8587
+testdev_sel548,fp-m01,module 1,21.2572,35.1822,13.3543,0.0018,0.0508,0.8448
+testdev_sel548,fp-m02,module 2,21.1924,35.0804,13.2318,-0.0094,0.001,0.7671
+testdev_sel548,fp-m03,module 3,21.1688,34.9944,13.1612,-0.0135,-0.0277,0.8693
+testdev_sel548,fp-m04,module 4,21.2225,35.1944,13.292,-0.0042,0.0255,0.7887
+testdev_sel548,fp-m05,module 5,21.2611,35.1436,13.1712,0.0025,-0.0237,0.8542
+testdev_sel548,fp-m06,module 6,21.2478,35.1341,13.228,0.0002,-0.0005,0.7671
+testdev_sel548,fp-m07,module 7,21.2142,35.0302,13.2239,-0.0056,-0.0022,0.8632
+testdev_sel548,fp-m08,module 8,21.2016,35.0897,13.1717,-0.0078,-0.0235,0.7249
+testdev_sel548,fp-m09,module 9,21.22,35.0425,13.1583,-0.0046,-0.0289,0.8375
+testdev_sel548,fp-m10,module 10,21.2143,35.1143,13.2004,-0.0056,-0.0118,0.7893
+testdev_sel548,fp-m11,module 11,21.202,35.0386,13.2422,-0.0077,0.0052,0.8596
+testdev_sel548,fp-m12,module 12,21.2468,35.1277,13.2294,0.0,0.0,0.8627
+testdev_sel548,fp-m13,module 13,21.1924,34.9808,13.1185,-0.0094,-0.0451,0.7645
+testdev_sel548,fp-m14,module 14,21.1556,34.9473,13.2337,-0.0158,0.0018,0.8754
+testdev_sel548,fp-m15,module 15,21.2111,35.1084,13.185,-0.0062,-0.018,0.8448
+testdev_sel548,fp-m16,module 16,20.9485,34.7267,13.2212,-0.0515,-0.0033,0.7867
+testdev_sel548,fp-m17,module 17,21.2046,35.1027,13.1867,-0.0073,-0.0174,0.8662
+testdev_sel548,fp-m18,module 18,21.2464,35.1272,13.2294,-0.0001,-0.0,0.8688
+testdev_sel548,fp-m19,module 19,22.2517,36.2479,13.1919,0.1736,-0.0153,0.7467
+testdev_sel548,fp-m20,module 20,21.1914,35.078,13.1459,-0.0096,-0.034,0.8562
+testdev_sel548,fp-m21,module 21,21.2002,35.0177,13.1901,-0.0081,-0.016,0.8688
+testdev_sel548,fp-m22,module 22,21.2445,35.1194,13.2294,-0.0004,0.0,0.7869
+testdev_sel548,fp-m23,module 23,25.7672,43.7283,15.466,0.7808,0.9103,0.6925

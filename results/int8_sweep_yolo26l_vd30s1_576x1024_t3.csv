@@ -1,0 +1,7 @@
+split,variant,fp16_part,map50_95,map50,ap_small,recovered,recovered_aps,int8_share
+testdev_sel548,fp16,everything (no Q/DQ),26.7554,45.1041,15.2511,1.0,1.0,0.0
+testdev_sel548,int8,nothing (all Q/DQ kept),20.7189,34.1827,12.4712,0.0,0.0,0.8627
+testdev_sel548,qdq-s8,as built (yolo26l_vd30s1_576x1024_qdq-s8.onnx),25.1309,42.6857,14.4663,0.7309,0.7177,0.8095
+testdev_sel548,qdq-cls,as built (yolo26l_vd30s1_576x1024_qdq-cls.onnx),25.5338,43.3867,14.5135,0.7976,0.7347,0.7259
+testdev_sel548,qdq-cs8,as built (yolo26l_vd30s1_576x1024_qdq-cs8.onnx),25.5701,43.3399,14.5131,0.8036,0.7345,0.7121
+testdev_sel548,qdq-head,as built (yolo26l_vd30s1_576x1024_qdq-head.onnx),25.5911,43.367,14.4715,0.8071,0.7196,0.6883

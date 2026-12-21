@@ -1,0 +1,41 @@
+{
+  "a": [
+    "results/board/predictions_testdev/yolo26l_vd30s0_qat_r612_576x1024_qdq-cls_int8.json",
+    "results/board/predictions_testdev/yolo26l_vd30s1_qat_r612_576x1024_qdq-cls_int8.json"
+  ],
+  "b": [
+    "results/board/predictions_testdev/yolo26l_vd30s0_r612_576x1024_qdq-cls_int8.json",
+    "results/board/predictions_testdev/yolo26l_vd30s1_r612_576x1024_qdq-cls_int8.json"
+  ],
+  "n_images": 1062,
+  "reps": 2000,
+  "seed": 0,
+  "full_a": {
+    "all": 27.31949538609449,
+    "small": 16.83541281439675
+  },
+  "full_b": {
+    "all": 26.18093610761625,
+    "small": 16.303204901532187
+  },
+  "all": {
+    "diff": 1.1385592784782403,
+    "boot_mean": 1.1461088648603308,
+    "ci95": [
+      0.9571974222742292,
+      1.3559007858101926
+    ],
+    "p_gt0": 1.0,
+    "sd": 0.10246951319508216
+  },
+  "small": {
+    "diff": 0.532207912864564,
+    "boot_mean": 0.5388569328119738,
+    "ci95": [
+      0.3176618148600542,
+      0.7463550968077471
+    ],
+    "p_gt0": 1.0,
+    "sd": 0.11128363591875316
+  }
+}

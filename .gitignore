@@ -1,0 +1,46 @@
+# --- Environments, caches, editors ---
+.venv/
+.tools/
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+.tmp/
+
+# --- Datasets, weights, exported graphs, TensorRT engines & caches ---
+# Note: VisDrone2019-DET terms prohibit redistributing dataset images/annotations.
+datasets/
+weights/
+models/
+engines/
+runs/
+*.pt
+*.onnx
+*.engine
+*.cache
+data/*_coco.json
+data/*.png
+data/VisDrone.yaml
+data/frame_1920x1080.source.txt
+
+# --- Bundles and archives ---
+*.tar.gz
+*.zip
+
+# --- Raw prediction dumps, board telemetry logs, and incoming sync folders ---
+results/**/predictions/
+results/**/predictions_testdev/
+results/board/host_checks.txt
+results/board/power.log
+results/board/latency_raw/
+results/board/runs/
+results/reanalysis/
+results_incoming/
+
+# --- Build artifacts, logs and backups ---
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.bak

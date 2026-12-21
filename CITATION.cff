@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite them as below."
+type: software
+title: "YOLO26 INT8 on Jetson Orin Nano: Mixed-Precision Q/DQ and Graph-Matched QAT for TensorRT"
+authors:
+  - family-names: Addagada
+    given-names: Harsha
+repository-code: "https://github.com/H4rsh4/yolo26-jetson-int8"
+license: AGPL-3.0
+abstract: >-
+  A quantized yolo26l that beats FP16 yolo26m on a 15 W Jetson Orin Nano: higher mAP50-95 on validation and
+  held-out test-dev, 8% lower P99 latency and 24% less energy per frame. The 15 class-branch convolutions stay in
+  FP16, and five epochs of quantization-aware training run in the exact Q/DQ graph that TensorRT deploys.
+keywords:
+  - YOLO26
+  - TensorRT
+  - Jetson Orin Nano
+  - INT8 quantization
+  - quantization-aware training
+  - VisDrone

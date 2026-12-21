@@ -1,0 +1,4 @@
+split,variant,fp16_part,map50_95,map50,ap_small,recovered,recovered_aps,int8_share
+testdev_sel548,fp16,everything (no Q/DQ),26.4052,44.3793,15.1445,1.0,1.0,0.0
+testdev_sel548,int8,nothing (all Q/DQ kept),22.834,38.7215,14.3673,0.0,0.0,0.8357
+testdev_sel548,qdq-cls,as built (yolo26m_vd30s0_576x1024_qdq-cls.onnx),25.1571,43.0051,14.7057,0.6505,0.4354,0.6708

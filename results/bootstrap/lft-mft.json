@@ -1,0 +1,41 @@
+{
+  "a": [
+    "results/board/predictions/yolo26l_vd30s0_ft_r612_576x1024_fp16.json",
+    "results/board/predictions/yolo26l_vd30s1_ft_r612_576x1024_fp16.json"
+  ],
+  "b": [
+    "results/board/predictions/yolo26m_vd30s0_ft_r612_576x1024_fp16.json",
+    "results/board/predictions/yolo26m_vd30s1_ft_r612_576x1024_fp16.json"
+  ],
+  "n_images": 548,
+  "reps": 2000,
+  "seed": 0,
+  "full_a": {
+    "all": 35.3828790523056,
+    "small": 26.105121373249986
+  },
+  "full_b": {
+    "all": 34.27791680863636,
+    "small": 25.007013666418576
+  },
+  "all": {
+    "diff": 1.1049622436692346,
+    "boot_mean": 1.1113729387897706,
+    "ci95": [
+      0.7626223146717725,
+      1.4608766227276035
+    ],
+    "p_gt0": 1.0,
+    "sd": 0.17848997637731698
+  },
+  "small": {
+    "diff": 1.09810770683141,
+    "boot_mean": 1.1086356535817665,
+    "ci95": [
+      0.6675397682161648,
+      1.5309194340700674
+    ],
+    "p_gt0": 1.0,
+    "sd": 0.22271598116927296
+  }
+}

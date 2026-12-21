@@ -1,0 +1,4 @@
+* text=auto
+# board scripts run under bash on the Jetson: keep LF on every checkout
+*.sh text eol=lf
+*.py text eol=lf

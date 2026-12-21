@@ -1,0 +1,62 @@
+[project]
+name = "yolo26-jetson-int8"
+version = "0.2.0"
+description = "Explicit Q/DQ INT8 quantization and quantization-aware fine-tuning of YOLO26 on VisDrone2019-DET for TensorRT on NVIDIA Jetson Orin Nano"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch==2.10.0",
+    "torchvision",
+    "ultralytics==8.4.14",
+    "onnx==1.19.*",
+    "onnxslim",
+    "onnxruntime",
+    "pycocotools",
+    "torch-pruning==1.6.1",
+    "numpy",
+    "pillow",
+    "pyyaml",
+    "matplotlib",
+]
+
+[tool.uv]
+# Scripts only: nothing to build or install from this folder.
+package = false
+# The laptop is the only machine that uses this environment (Colab pip-installs its own; the board uses lpcv).
+environments = ["sys_platform == 'win32'"]
+# ModelOpt (Q/DQ INT8) and TensorRT 10.11 (laptop parse and build checks) are installed by a plain `uv sync`.
+default-groups = ["quant", "trt"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }
+torchvision = { index = "pytorch-cu126" }
+# TensorRT 10.11.0.33 = the board's version; the Windows wheels are only on NVIDIA's index
+# (PyPI has sdists for the libs). Laptop dry run only: group "trt", not a default dependency.
+tensorrt-cu12-libs = { index = "nvidia" }
+tensorrt-cu12-bindings = { index = "nvidia" }
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[[tool.uv.index]]
+name = "nvidia"
+url = "https://pypi.nvidia.com"
+explicit = true
+
+[dependency-groups]
+quant = [
+    "cppimport>=26.4.17",
+    "lief>=1.0.0",
+    "ml-dtypes>=0.7.0",
+    "nvidia-modelopt>=0.48.0",
+    "onnx-graphsurgeon>=0.6.1",
+    "onnxconverter-common>=1.16.0",
+    "onnxscript>=0.7.2",
+    "polygraphy>=0.53.6",
+]
+trt = [
+    "tensorrt-cu12==10.11.0.33",
+    "tensorrt-cu12-bindings==10.11.0.33",
+    "tensorrt-cu12-libs==10.11.0.33",
+]
