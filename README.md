@@ -8,11 +8,12 @@
 **A quantized yolo26l that beats FP16 yolo26m on a 15 W Jetson Orin Nano: higher mAP on two test splits,
 8% lower P99 latency and 24% less energy per frame.**
 
-Quantizing every convolution of YOLO26 to INT8 costs 7.8 points of mAP50-95 and multiplies duplicate boxes by 20,
-and the NMS-free head has no later step that removes them. This project keeps the 15 class-branch convolutions in
-FP16, fine-tunes for five epochs with fake quantizers at exactly the places TensorRT quantizes, and measures the
-result on the board: the whole per-frame path, three timing sessions, two training seeds, a held-out split and
-paired bootstrap intervals.
+With the entropy calibration used here (4,096 histogram bins), quantizing every convolution of yolo26l to INT8 costs
+7.8 points of mAP50-95 and multiplies duplicate boxes by 20, and the NMS-free head has no later step that removes
+them. [Other calibrators lose less](#how-much-of-the-loss-comes-from-the-calibrator). This project keeps the 15
+class-branch convolutions in FP16, fine-tunes for five epochs with fake quantizers at exactly the places TensorRT
+quantizes, and measures the result on the board: the whole per-frame path, three timing sessions, two training seeds,
+a held-out split and paired bootstrap intervals.
 
 <p align="center">
   <img src="figures/tradeoff_final_p99.png" width="600" alt="Validation mAP50-95 against whole-path P99 latency for 14 YOLO26 configurations on a Jetson Orin Nano at 612 MHz">
@@ -28,8 +29,9 @@ M1-QAT (yolo26l) and B-QAT (yolo26m). <a href="#configuration-names">All names</
 
 Jetson Orin Nano in 15 W mode (GPU at 612 MHz), TensorRT 10.11, batch 1. Each 1920×1080 frame is letterboxed to
 1024×576 on the GPU. Latency covers the whole per-frame path. P99 and energy are medians of three sessions of 1,000
-frames, with idle power subtracted. Accuracy is the mean of two training seeds, scored from the board's engine
-outputs on 548 val and 1,062 held-out test-dev images of
+frames, with idle power subtracted. INT8 activation ranges come from entropy calibration with 4,096 histogram bins on
+512 training images. Accuracy is the mean of two training seeds, scored from the board's engine outputs on 548 val and
+1,062 held-out test-dev images of
 [VisDrone2019-DET](https://github.com/VisDrone/VisDrone-Dataset) (10 classes of people and vehicles; 68.6% of
 objects are smaller than 32×32 px).
 
@@ -116,11 +118,38 @@ how much of the INT8 loss that wins back (yolo26l, seed 0):
 | Any other single backbone or neck module | 0.3% or less |
 
 Keeping only the class branch in FP16 (M1-C, 151 of 166 convolutions still INT8) brings duplicates back down to 970.
+Ultralytics has applied the same fix to its end-to-end TensorRT 11 exports since 8.4.245
+([#27775](https://github.com/ultralytics/ultralytics/pull/27775)).
 A likely cause, not yet tested directly: INT8 error in the class logits changes which candidates make the top 300.
 Recording the scores before the top-300 selection would test it.
 
 <p align="center"><img src="figures/duplicate_detections.png" width="820" alt="Matched detections and false detections by type for yolo26l FP16, INT8 and QAT configurations"></p>
 <p align="center"><img src="figures/layer_precision.png" width="820" alt="Which of the 166 convolutions run in INT8 and which in FP16 for three yolo26l INT8 configurations"></p>
+
+#### How much of the loss comes from the calibrator
+
+[`quantize_onnx.py`](scripts/laptop/quantize_onnx.py) raises ModelOpt's entropy histogram from its default of 128 bins
+to 4,096, which clips activations harder. On the selection subset that causes most of the loss: 5.8 points, against
+1.2 with the default (yolo26l, seed 0, workstation GPU, boxes counted at confidence 0.25).
+
+| Calibration | Images | mAP50-95 (%), all INT8 | True matches | Duplicates | mAP50-95 (%), class branch FP16 |
+|:--|--:|--:|--:|--:|--:|
+| None (FP16) | | 27.0 | 14,421 | 387 | |
+| Entropy, ModelOpt default (128 bins) | 128 | 25.8 | 11,750 | 140 | 26.4 |
+| Max | 512 | 24.6 | 7,484 | 16 | 25.7 |
+| Entropy, 4,096 bins | 128 | 23.9 | 12,728 | 2,107 | not run |
+| Entropy, 4,096 bins (used on the board) | 512 | 21.2 | 13,804 | 6,641 | 25.7 |
+
+- **The fix holds for all three calibrators.** With the class branch in FP16 they reach 25.7 to 26.4 mAP50-95, with
+  13,883 to 14,178 true matches and 380 to 498 duplicates.
+- **The way INT8 fails differs.** Ranges that are too tight let duplicates through. Ranges that are too wide lower
+  the scores, so fewer correct boxes pass the threshold.
+- **ModelOpt's default depends on image order.** It collects one image at a time, and the first one sets 97% of the
+  185 activation ranges. Across four first images (three of them calibrated alone), mAP50-95 stayed between 25.8 and
+  26.1, but true matches ran from 7,511 to 13,769.
+
+The default rows were made with the `patch_entropy_bins` call in `quantize_onnx.py` turned off. All rows are in
+[`calibrator_check.csv`](results/calibrator_check.csv).
 
 ### 2. QAT in the exact graph TensorRT will run
 
@@ -183,6 +212,9 @@ this repo; without it, run `bench_trt.py` with `--no-power` for latency only.
   only the images, not the training run.
 - **The gap depends on the images.** At an equal training budget, yolo26l leads yolo26m by 1.10 points on val, 0.75 on
   held-out test-dev and 0.3 on the selection subset. Results on a single split can mislead.
+- **One calibrator on the board.** Every INT8 engine on the board uses the 4,096-bin entropy calibration. ModelOpt's
+  default with the class branch in FP16 scored higher on the selection subset (26.4 against 25.7), so the INT8 PTQ
+  rows may understate what INT8 can reach here.
 - **One board.** All timings come from one Orin Nano, with GPU window medians of 610 to 611 MHz. Other units may differ
   in absolute latency.
 - **A replayed frame.** Every timed run replays the same frame. Real flights add changing scene density and GPU work
@@ -247,6 +279,7 @@ Script folders are named after the machine each script runs on. Names with `r612
 | Results tables and plots | [`summarize_final.py`](scripts/laptop/summarize_final.py), [`bench_trt.py`](scripts/board/bench_trt.py), [`score.py`](scripts/laptop/score.py) | [`final_table.md`](results/final_table.md), [`numbers_final.tex`](results/numbers/numbers_final.tex) |
 | Bootstrap intervals | [`bootstrap_ap.py`](scripts/laptop/bootstrap_ap.py) | [`results/bootstrap/`](results/bootstrap/) |
 | INT8 sensitivity table | [`int8_sweep.py`](scripts/laptop/int8_sweep.py) | [`int8_sweep_yolo26l_vd30s0_576x1024.csv`](results/int8_sweep_yolo26l_vd30s0_576x1024.csv) |
+| Calibrator comparison | [`quantize_onnx.py`](scripts/laptop/quantize_onnx.py), [`score.py`](scripts/laptop/score.py), [`final_diagnostics.py`](scripts/laptop/final_diagnostics.py) | [`calibrator_check.csv`](results/calibrator_check.csv) |
 | QAT against five extra FP16 epochs | [`qat.py`](scripts/laptop/qat.py), [`sel_keys.py`](scripts/laptop/sel_keys.py) | [`numbers_sel.tex`](results/numbers/numbers_sel.tex) |
 | Timing caches and the clock | [`rebuild_r612.sh`](scripts/board/rebuild_r612.sh), [`clocks.py`](scripts/board/clocks.py) | [`final_table.md`](results/final_table.md) |
 | Matched and duplicate boxes | [`final_diagnostics.py`](scripts/laptop/final_diagnostics.py), [`make_diagnostics_fig.py`](scripts/laptop/make_diagnostics_fig.py) | [`final_diagnostics.csv`](results/final_diagnostics.csv), [`duplicate_detections.png`](figures/duplicate_detections.png) |

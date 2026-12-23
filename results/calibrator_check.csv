@@ -1,0 +1,12 @@
+split,model,calibrator,histogram_bins,quantized_bins,calibration_images,class_branch_fp16,map50_95,map50,ap_small,true_matches,duplicates,wrong_class,unmatched
+testdev_sel548,yolo26l_vd30s0,none (FP16),,,,no,27.036,45.2846,15.6864,14421,387,2312,3276
+testdev_sel548,yolo26l_vd30s0,"entropy, ModelOpt default",128,128,128,no,25.8023,43.4865,15.2143,11750,140,1393,1155
+testdev_sel548,yolo26l_vd30s0,"entropy, ModelOpt default",128,128,128,yes,26.3624,44.541,15.3845,14178,402,2273,3060
+testdev_sel548,yolo26l_vd30s0,"entropy, ModelOpt default",128,128,1 (first of the 512),no,25.806,43.6326,15.1667,7511,14,552,239
+testdev_sel548,yolo26l_vd30s0,"entropy, ModelOpt default",128,128,1 (smallest class-branch activations of the 128),no,26.0896,43.8812,15.2048,13769,320,2089,2747
+testdev_sel548,yolo26l_vd30s0,"entropy, ModelOpt default",128,128,1 (largest class-branch activations of the 128),no,25.8134,43.5787,15.2688,11770,112,1405,1188
+testdev_sel548,yolo26l_vd30s0,max,,,512,no,24.639,42.2229,14.218,7484,16,554,243
+testdev_sel548,yolo26l_vd30s0,max,,,512,yes,25.656,43.759,14.7719,13999,380,2293,3228
+testdev_sel548,yolo26l_vd30s0,entropy,4096,255,128,no,23.9395,39.984,14.0529,12728,2107,2121,1947
+testdev_sel548,yolo26l_vd30s0,entropy,4096,255,512,no,21.2468,35.1277,13.2294,13804,6641,2982,3055
+testdev_sel548,yolo26l_vd30s0,entropy,4096,255,512,yes,25.7369,43.8129,15.4108,13883,498,2221,2744
